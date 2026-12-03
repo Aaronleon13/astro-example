@@ -2,6 +2,26 @@
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+
+const pillars = [
+  {
+    step: "01",
+    title: "Organizar el contenido",
+    description: "Presentar personajes, historias y habilidades de forma clara.",
+  },
+  {
+    step: "02",
+    title: "Dar forma a las ideas",
+    description:
+      "Combinar tipografía, imágenes y colores en un diseño que se adapte a diferentes pantallas.",
+  },
+  {
+    step: "03",
+    title: "Construir y mejorar",
+    description:
+      "Crear componentes reutilizables y aprender con cada cambio.",
+  },
+];
 ---
 
 <Layout
@@ -9,110 +29,114 @@ import Footer from "../components/Footer.astro";
   description="Proyecto de estudiantes con fines educativos para practicar diseño y desarrollo web con personajes de Marvel."
   keywords="Proyecto educativo, desarrollo web, Marvel, Grupo 124"
 >
-  <Nav />
-  <main
-    class="min-h-[calc(100svh-100px)] bg-black/90 px-4 py-12 text-white sm:px-6 sm:py-20"
-  >
-    <div class="mx-auto max-w-5xl">
-      <header class="max-w-3xl">
-        <p
-          class="mb-5 flex items-center gap-3 text-sm tracking-[0.25em] text-red-400"
-        >
-          <span aria-hidden="true" class="h-px w-10 bg-red-500"></span>
-          Sobre el proyecto
-        </p>
-        <h1 class="text-5xl leading-none sm:text-7xl lg:text-8xl">
-          Nuestro superpoder:<br />
-          <span class="text-red-500">seguir aprendiendo.</span>
-        </h1>
-        <p
-          class="mt-6 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg"
-        >
-          Este sitio es un proyecto creado por estudiantes y se utiliza
-          exclusivamente con fines educativos. El universo Marvel es nuestro
-          punto de partida para poner en práctica lo aprendido en clase.
-        </p>
-      </header>
-
-      <div class="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-[1.6fr_1fr]">
-        <section
-          aria-labelledby="learning-title"
-          class="rounded-xl border border-white/15 bg-zinc-950 p-6 sm:p-8"
-        >
-          <h2 id="learning-title" class="text-3xl tracking-wide sm:text-4xl">
-            Aprender haciendo
-          </h2>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Cada página es una oportunidad para experimentar, resolver problemas
-            y mejorar nuestras habilidades de desarrollo web.
+  <div class="grid min-h-dvh grid-rows-[auto_1fr_auto]">
+    <Nav />
+    <main class="bg-black/90 px-4 py-14 text-white sm:px-6 sm:py-24">
+      <div class="mx-auto max-w-5xl">
+        <header class="border-b border-white/15 pb-12 sm:pb-16">
+          <p class="mb-4 text-sm tracking-[0.25em] text-red-400">
+            Sobre el proyecto
           </p>
-          <ol class="mt-7 divide-y divide-white/10">
-            <li class="flex gap-4 pb-5">
-              <span aria-hidden="true" class="text-2xl text-red-400">01</span>
-              <div>
-                <h3 class="text-xl tracking-wide">Organizar el contenido</h3>
-                <p class="mt-1 text-sm leading-relaxed text-zinc-400">
-                  Presentar personajes, historias y habilidades de forma clara.
-                </p>
-              </div>
-            </li>
-            <li class="flex gap-4 py-5">
-              <span aria-hidden="true" class="text-2xl text-red-400">02</span>
-              <div>
-                <h3 class="text-xl tracking-wide">Dar forma a las ideas</h3>
-                <p class="mt-1 text-sm leading-relaxed text-zinc-400">
-                  Combinar tipografía, imágenes y colores en un diseño que se
-                  adapte a diferentes pantallas.
-                </p>
-              </div>
-            </li>
-            <li class="flex gap-4 pt-5">
-              <span aria-hidden="true" class="text-2xl text-red-400">03</span>
-              <div>
-                <h3 class="text-xl tracking-wide">Construir y mejorar</h3>
-                <p class="mt-1 text-sm leading-relaxed text-zinc-400">
-                  Crear componentes reutilizables y aprender con cada cambio.
-                </p>
-              </div>
-            </li>
-          </ol>
-        </section>
+          <h1
+            class="max-w-3xl text-balance text-[clamp(2.75rem,1.5rem+5vw,5.25rem)] leading-[0.95]"
+          >
+            Nuestro superpoder:
+            <span class="block text-red-500">seguir aprendiendo.</span>
+          </h1>
+          <p
+            class="mt-6 max-w-[58ch] text-pretty text-base leading-relaxed tracking-wide text-zinc-300 sm:text-lg"
+          >
+            Este sitio es un proyecto creado por estudiantes y se utiliza
+            exclusivamente con fines educativos. El universo Marvel es nuestro
+            punto de partida para poner en práctica lo aprendido en clase.
+          </p>
+        </header>
 
-        <aside
-          aria-labelledby="purpose-title"
-          class="flex flex-col justify-between rounded-xl border border-red-500/30 bg-red-950/70 p-6 sm:p-8"
+        <div
+          class="mt-12 grid gap-12 sm:mt-16 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-16"
         >
-          <div>
-            <p class="text-sm tracking-[0.2em] text-red-300">
-              Hecho por estudiantes
-            </p>
-            <h2 id="purpose-title" class="mt-4 text-4xl leading-tight">
-              La misión es aprender.
+          <section aria-labelledby="learning-title" class="min-w-0">
+            <h2
+              id="learning-title"
+              class="text-balance text-3xl tracking-wide sm:text-4xl"
+            >
+              Aprender haciendo
             </h2>
             <p
-              class="mt-4 text-sm leading-relaxed text-red-100/90 sm:text-base"
+              class="mt-3 max-w-[52ch] text-pretty text-sm leading-relaxed tracking-wide text-zinc-400 sm:text-base"
             >
-              El contenido de Marvel se presenta como material de referencia
-              para este ejercicio académico. Los personajes, nombres e imágenes
-              pertenecen a sus respectivos titulares.
+              Cada página es una oportunidad para experimentar, resolver
+              problemas y mejorar nuestras habilidades de desarrollo web.
             </p>
-            <p
-              class="mt-4 text-sm leading-relaxed text-red-100/90 sm:text-base"
+            <ol
+              role="list"
+              class="mt-8 divide-y divide-white/10 border-t border-white/10"
             >
-              Este es un proyecto educativo independiente y no es un sitio
-              oficial de Marvel.
-            </p>
-          </div>
-          <a
-            href="/personajes/1/"
-            class="mt-8 inline-flex min-h-12 items-center justify-between gap-4 rounded-md bg-red-600 px-5 py-3 text-lg tracking-wide transition-colors hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              {
+                pillars.map(({ step, title, description }) => (
+                  <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-4 py-5">
+                    <span
+                      aria-hidden="true"
+                      class="text-xl tracking-widest text-red-400"
+                    >
+                      {step}
+                    </span>
+                    <div class="min-w-0">
+                      <h3 class="text-balance text-xl tracking-wide">{title}</h3>
+                      <p class="mt-1 text-pretty text-sm leading-relaxed tracking-wide text-zinc-400">
+                        {description}
+                      </p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </section>
+
+          <aside
+            aria-labelledby="purpose-title"
+            class="flex min-w-0 flex-col justify-between border-t border-white/15 pt-10 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12"
           >
-            Explorar personajes
-            <span aria-hidden="true">→</span>
-          </a>
-        </aside>
+            <div>
+              <p class="text-sm tracking-[0.2em] text-red-400">
+                Hecho por estudiantes
+              </p>
+              <h2
+                id="purpose-title"
+                class="mt-3 text-balance text-3xl leading-tight tracking-wide sm:text-4xl"
+              >
+                La misión es aprender.
+              </h2>
+              <p
+                class="mt-4 max-w-[48ch] text-pretty text-sm leading-relaxed tracking-wide text-zinc-300 sm:text-base"
+              >
+                El contenido de Marvel se presenta como material de referencia
+                para este ejercicio académico. Los personajes, nombres e
+                imágenes pertenecen a sus respectivos titulares.
+              </p>
+              <p
+                class="mt-4 max-w-[48ch] text-pretty text-sm leading-relaxed tracking-wide text-zinc-400 sm:text-base"
+              >
+                Este es un proyecto educativo independiente y no es un sitio
+                oficial de Marvel.
+              </p>
+            </div>
+            <a
+              href="/personajes/1/"
+              class="group mt-10 inline-flex min-h-12 w-fit items-center gap-3 border-b border-red-500 pb-1 text-lg tracking-wider text-white transition-colors hover:border-white hover:text-red-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              Explorar personajes
+              <span
+                aria-hidden="true"
+                class="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+              >
+                →
+              </span>
+            </a>
+          </aside>
+        </div>
       </div>
-    </div>
-  </main>
-  <Footer />
+    </main>
+    <Footer />
+  </div>
 </Layout>
